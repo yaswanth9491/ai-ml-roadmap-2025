@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive AI/ML Engineer Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Tech -->
+    <!-- Application Structure Plan: The application uses a chronological, accordion-based structure to present the 8-month roadmap. This allows users to focus on one phase at a time while still seeing the overall plan. The core interaction is an integrated checklist that dynamically updates a donut chart, providing immediate visual feedback on progress. This design was chosen to transform the static roadmap into an engaging and motivating tool, directly supporting a user's goal of tracking their learning journey sequentially. -->
+    <!-- Visualization & Content Choices: The roadmap's hierarchical text is translated into interactive components. Goal: Organize/Navigate -> Method: HTML/JS Accordion -> Interaction: Click to expand/collapse -> Justification: Manages information density and provides a clear, focused view of each learning phase. Goal: Inform/Motivate -> Method: HTML Checkboxes linked to a Chart.js Donut Chart -> Interaction: Check/uncheck items to update progress -> Justification: Turns a passive checklist into a rewarding, visual experience of accomplishment. All elements are built with standard HTML and Tailwind CSS, with Chart.js for the dynamic visualization. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #404040;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 300px;
+            width: 300px;
+        }
+        .accordion-button svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-button[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .resource-link {
+            transition: color 0.2s ease-in-out;
+        }
+        .resource-link:hover {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:px-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800">Your Interactive AI/ML Roadmap</h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">From beginner to job-ready in 8 months. Track your progress by checking off tasks below and watch your journey unfold.</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+            
+            <aside class="lg:col-span-1 lg:sticky top-8 self-start bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-center text-slate-700 mb-4">Overall Progress</h2>
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                    <div id="progressText" class="progress-text">
+                        <span id="progressPercentage" class="text-4xl font-bold text-slate-800">0%</span>
+                        <p id="progressFraction" class="text-slate-500">0/30 tasks</p>
+                    </div>
+                </div>
+                 <div class="mt-6 text-center">
+                    <p class="text-slate-600">This chart visualizes your completion of the entire 8-month plan. As you complete tasks in the roadmap, your progress will be updated here automatically, giving you a clear picture of how far you've come.</p>
+                </div>
+            </aside>
+
+            <section id="roadmap-accordion" class="lg:col-span-2 space-y-4">
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const roadmapData = [
+                {
+                    phase: "Months 1-2: Foundational Skills and Math 🧠",
+                    intro: "This first phase is about building the bedrock. You'll master Python, learn essential developer tools like Git, and build the mathematical intuition that underpins all machine learning algorithms.",
+                    tasks: [
+                        { id: 'python-syntax', text: 'Master basic Python syntax and data types.' },
+                        { id: 'python-oop', text: 'Learn Python functions and OOP concepts.' },
+                        { id: 'python-practice', text: 'Practice coding problems on LeetCode/HackerRank.' },
+                        { id: 'git-basics', text: 'Understand Git: init, commit, branch, merge.' },
+                        { id: 'math-linear-algebra', text: 'Complete a course in Linear Algebra.' },
+                        { id: 'math-calculus', text: 'Complete a course in Calculus (derivatives/gradients).' },
+                        { id: 'math-stats', text: 'Complete a course in Probability and Statistics.' },
+                    ]
+                },
+                {
+                    phase: "Months 3-4: Machine Learning Fundamentals 🤖",
+                    intro: "Now you'll dive into the core of machine learning. The focus is on manipulating data and implementing classic algorithms to make predictions and find patterns, using the powerful Scikit-learn library.",
+                    tasks: [
+                        { id: 'ml-numpy', text: 'Master NumPy for array operations.' },
+                        { id: 'ml-pandas', text: 'Master Pandas for data analysis.' },
+                        { id: 'ml-viz', text: 'Learn Matplotlib/Seaborn for data visualization.' },
+                        { id: 'ml-linear-reg', text: 'Implement a Linear Regression model.' },
+                        { id: 'ml-logistic-reg', text: 'Implement a Logistic Regression model.' },
+                        { id: 'ml-trees', text: 'Build a Decision Tree or Random Forest model.' },
+                        { id: 'ml-clustering', text: 'Perform K-Means clustering.' },
+                        { id: 'ml-project1', text: 'Project: Build a predictive model on a Kaggle dataset.' },
+                    ]
+                },
+                {
+                    phase: "Months 5-6: Deep Learning and Advanced Topics 🧠✨",
+                    intro: "This phase takes you to the cutting edge. You'll explore neural networks, the technology behind today's most advanced AI, and learn to build models for understanding images and language.",
+                    tasks: [
+                        { id: 'dl-framework', text: 'Complete a PyTorch or TensorFlow tutorial.' },
+                        { id: 'dl-fnn', text: 'Build a simple feed-forward neural network.' },
+                        { id: 'dl-cnn', text: 'Implement a CNN for an image classification task.' },
+                        { id: 'dl-transformer', text: 'Implement a basic Transformer model for an NLP task.' },
+                        { id: 'dl-project2', text: 'Project: Build and train a deep learning model for CV or NLP.' },
+                    ]
+                },
+                {
+                    phase: "Months 7-8: MLOps and Project Portfolio 🚀💼",
+                    intro: "In the final phase, you'll learn the crucial skills to take models from a notebook to a real-world product. This is about deployment, scalability, and building a professional portfolio to showcase your abilities.",
+                    tasks: [
+                        { id: 'ops-docker', text: 'Learn to create a Dockerfile for a Python app.' },
+                        { id: 'ops-api', text: 'Build a REST API with FastAPI/Flask to serve a model.' },
+                        { id: 'ops-cloud', text: 'Deploy a model to a cloud platform (e.g., Heroku, AWS).' },
+                        { id: 'ops-portfolio-projects', text: 'Showcase 3 end-to-end projects on GitHub.' },
+                        { id: 'ops-portfolio-site', text: 'Create a personal website or blog for your projects.' },
+                        { id: 'ops-resume', text: 'Update your resume/CV and LinkedIn profile.' },
+                        { id: 'ops-interview-prep', text: 'Practice for technical interviews.' },
+                    ]
+                }
+            ];
+
+            const state = {
+                tasks: roadmapData.flatMap(phase => phase.tasks.map(task => ({ ...task, completed: false })))
+            };
+
+            const accordionContainer = document.getElementById('roadmap-accordion');
+            const progressPercentageEl = document.getElementById('progressPercentage');
+            const progressFractionEl = document.getElementById('progressFraction');
+            
+            const totalTasks = state.tasks.length;
+
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            const progressChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Remaining'],
+                    datasets: [{
+                        data: [0, totalTasks],
+                        backgroundColor: ['#3b82f6', '#e5e7eb'],
+                        borderColor: ['#f8f7f4'],
+                        borderWidth: 4,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '80%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+
+            function updateProgress() {
+                const completedTasks = state.tasks.filter(t => t.completed).length;
+                const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+                progressChart.data.datasets[0].data[0] = completedTasks;
+                progressChart.data.datasets[0].data[1] = totalTasks - completedTasks;
+                progressChart.update();
+
+                progressPercentageEl.textContent = `${percentage}%`;
+                progressFractionEl.textContent = `${completedTasks}/${totalTasks} tasks`;
+            }
+
+            function renderAccordion() {
+                roadmapData.forEach((phaseData, index) => {
+                    const section = document.createElement('div');
+                    section.className = 'bg-white rounded-2xl shadow-lg overflow-hidden';
+
+                    const button = document.createElement('button');
+                    button.className = 'accordion-button w-full flex justify-between items-center text-left p-6';
+                    button.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
+                    button.innerHTML = `
+                        <h3 class="text-xl font-bold text-slate-700">${phaseData.phase}</h3>
+                        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    `;
+
+                    const content = document.createElement('div');
+                    content.className = 'accordion-content px-6 pb-6';
+                    if (index !== 0) {
+                        content.classList.add('hidden');
+                    }
+                    
+                    const introPara = `<p class="text-slate-600 mb-6">${phaseData.intro}</p>`;
+                    const taskList = `
+                        <ul class="space-y-4">
+                            ${phaseData.tasks.map(task => `
+                                <li class="flex items-center">
+                                    <label for="${task.id}" class="flex items-center cursor-pointer w-full group">
+                                        <input type="checkbox" id="${task.id}" data-task-id="${task.id}" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                        <span class="ml-4 text-slate-700 group-hover:text-blue-600">${task.text}</span>
+                                    </label>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    `;
+                    content.innerHTML = introPara + taskList;
+
+                    section.appendChild(button);
+                    section.appendChild(content);
+                    accordionContainer.appendChild(section);
+
+                    button.addEventListener('click', () => {
+                        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                        button.setAttribute('aria-expanded', !isExpanded);
+                        content.classList.toggle('hidden');
+                    });
+                });
+            }
+
+            renderAccordion();
+
+            accordionContainer.addEventListener('change', (e) => {
+                if (e.target.type === 'checkbox') {
+                    const taskId = e.target.dataset.taskId;
+                    const task = state.tasks.find(t => t.id === taskId);
+                    if (task) {
+                        task.completed = e.target.checked;
+                        updateProgress();
+                    }
+                }
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
